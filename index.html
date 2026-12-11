@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Visualiser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>QR Code Visualiser</h1>
+      <p class="subtitle">See how text, digits, or URLs are encoded into a scannable QR code and its underlying binary stream.</p>
+    </header>
+
+    <!-- 1. Input Area -->
+    <section class="card input-card" aria-label="QR Code Input">
+      <form id="qr-form" class="input-form" novalidate>
+        <div class="input-field-group">
+          <label for="qr-input" class="field-label">Text, digits, or URL</label>
+          <input
+            id="qr-input"
+            name="text"
+            type="text"
+            class="text-input"
+            value="https://example.com"
+            placeholder="Enter text, digits, or a URL..."
+            autocomplete="off"
+            spellcheck="false"
+            required
+          >
+        </div>
+
+        <div class="controls-row">
+          <div class="ec-field-group">
+            <label for="ec-select" class="field-label">Error Correction</label>
+            <select id="ec-select" name="ecLevel" class="ec-select" aria-label="Error correction level">
+              <option value="L">L — 7%</option>
+              <option value="M" selected>M — 15%</option>
+              <option value="Q">Q — 25%</option>
+              <option value="H">H — 30%</option>
+            </select>
+          </div>
+
+          <button type="submit" id="submit-btn" class="submit-btn">Submit</button>
+        </div>
+      </form>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <div id="output-area" class="output-area">
+      <!-- 2. Metadata Bar -->
+      <section class="metadata-bar" aria-label="QR Code Metadata">
+        <div class="meta-item">
+          <span class="meta-label">Encoding Mode</span>
+          <span id="meta-mode" class="meta-value">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Error Correction</span>
+          <span id="meta-ec" class="meta-value">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Grid Size</span>
+          <span id="meta-grid" class="meta-value">—</span>
+        </div>
+      </section>
+
+      <!-- 3. QR Code Display -->
+      <section class="card qr-card" aria-label="Rendered QR Code">
+        <div id="qr-stage" class="qr-stage"></div>
+        <p id="qr-caption" class="qr-caption"></p>
+      </section>
+
+      <!-- 4. Colour-Coded Binary Stream -->
+      <section class="card bitstream-card" aria-label="Colour-Coded Binary Stream">
+        <div class="section-header">
+          <div>
+            <h2>Data Binary Stream</h2>
+            <p class="section-hint">Hover any bit group to inspect its decoded value.</p>
+          </div>
+          <span id="bitstream-summary" class="bitstream-summary"></span>
+        </div>
+
+        <div id="bitstream-container" class="bitstream-container"></div>
+
+        <!-- 5. Colour-Coded Key -->
+        <div class="legend-wrapper" aria-label="Binary Stream Colour Key">
+          <h3 class="legend-heading">Colour Key</h3>
+          <ul id="legend-list" class="legend-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="qr-encoder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
